@@ -1,0 +1,609 @@
+{
+    "workflow": {
+        "version": "26.1",
+        "ROOT": {
+            "TaskObject:TaskObject1": {
+                "Arguments": {
+                    "FileName": "C:\/airbrakes_CFD\/PMDB_exports_WT\/Cam_90.pmdb",
+                    "LengthUnit": "mm",
+                    "NumParts": "1"
+                },
+                "CommandName": "ImportGeometry",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Import Geometry"
+            },
+            "TaskObject:TaskObject2": {
+                "Arguments": {
+                    "AddChild": "yes",
+                    "BOICellsPerGap": "1",
+                    "BOICurvatureNormalAngle": "8",
+                    "BOIExecution": "Face Size",
+                    "BOIFaceLabelList": "__________None",
+                    "BOIGrowthRate": "1.2",
+                    "BOIMaxSize": "1",
+                    "BOIMinSize": "0.25",
+                    "BOISize": "1.25",
+                    "BOIZoneorLabel": "label",
+                    "DrawSizeControl": "true"
+                },
+                "CommandName": "AddLocalSizingWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskList": [
+                    "TaskObject13",
+                    "TaskObject14",
+                    "TaskObject15",
+                    "TaskObject16",
+                    "TaskObject17",
+                    "TaskObject18",
+                    "TaskObject19",
+                    "TaskObject20",
+                    "TaskObject21"
+                ],
+                "TaskType": "Compound",
+                "_name_": "Add Local Sizing"
+            },
+            "TaskObject:TaskObject3": {
+                "Arguments": {
+                    "CFDSurfaceMeshControls": {
+                        "CellsPerGap": "2",
+                        "CurvatureNormalAngle": "10",
+                        "MaxSize": "384",
+                        "MinSize": "0.25",
+                        "ScopeProximityTo": "faces"
+                    },
+                    "ExecuteShareTopology": "No",
+                    "OriginalZones": [
+                        "inlet",
+                        "outlet",
+                        "walls",
+                        "symmetry-plane",
+                        "nosecone",
+                        "shroud",
+                        "airbrakes",
+                        "ubt",
+                        "fins",
+                        "base",
+                        "lbt"
+                    ]
+                },
+                "CheckPoint": "default-on",
+                "CommandName": "GenerateTheSurfaceMeshWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "Warnings": "__________None",
+                "_name_": "Generate the Surface Mesh"
+            },
+            "TaskObject:TaskObject4": {
+                "Arguments": {
+                    "FluidRegions": [
+                        "enclosure"
+                    ],
+                    "NonConformal": "No",
+                    "OldZoneList": [
+                        "inlet",
+                        "outlet",
+                        "symmetry-plane"
+                    ],
+                    "SetupType": "The geometry consists of only fluid regions with no voids",
+                    "WallToInternal": "Yes"
+                },
+                "CommandName": "GeometrySetup",
+                "InactiveTaskList": [
+                    "TaskObject5",
+                    "TaskObject6",
+                    "TaskObject8"
+                ],
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskList": [
+                    "TaskObject7"
+                ],
+                "TaskType": "Conditional",
+                "_name_": "Describe Geometry"
+            },
+            "TaskObject:TaskObject5": {
+                "CheckPoint": "default-on",
+                "CommandName": "ShareTopology",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Apply Share Topology"
+            },
+            "TaskObject:TaskObject6": {
+                "CommandName": "Capping",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Compound",
+                "_name_": "Enclose Fluid Regions (Capping)"
+            },
+            "TaskObject:TaskObject7": {
+                "Arguments": {
+                    "BoundaryLabelList": [
+                        "walls"
+                    ],
+                    "BoundaryLabelTypeList": [
+                        "symmetry"
+                    ],
+                    "OldBoundaryLabelList": [
+                        "walls"
+                    ],
+                    "OldBoundaryLabelTypeList": [
+                        "wall"
+                    ],
+                    "OldLabelZoneList": [
+                        "walls"
+                    ]
+                },
+                "CommandName": "UpdateBoundaries",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Update Boundaries"
+            },
+            "TaskObject:TaskObject8": {
+                "CheckPoint": "default-on",
+                "CommandName": "CreateRegions",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Create Regions"
+            },
+            "TaskObject:TaskObject9": {
+                "CommandName": "UpdateRegions",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Update Regions"
+            },
+            "TaskObject:TaskObject10": {
+                "Arguments": {
+                    "FirstHeight": "0.012",
+                    "LocalPrismPreferences": {
+                        "Continuous": "Continuous",
+                        "ShowLocalPrismPreferences": "false"
+                    },
+                    "NumberOfLayers": "20",
+                    "OffsetMethodType": "last-ratio"
+                },
+                "CommandName": "AddBoundaryLayers",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskList": [
+                    "TaskObject22"
+                ],
+                "TaskType": "Compound",
+                "_name_": "Add Boundary Layers"
+            },
+            "TaskObject:TaskObject11": {
+                "Arguments": {
+                    "MeshSolidRegions": "false",
+                    "PrismPreferences": {
+                        "ShowPrismPreferences": "true"
+                    },
+                    "VolumeFill": "poly-hexcore",
+                    "VolumeFillControls": {
+                        "HexMaxSize": "256"
+                    },
+                    "VolumeMeshPreferences": {
+                        "ShowVolumeMeshPreferences": "true"
+                    }
+                },
+                "CheckPoint": "default-on",
+                "CommandName": "GenerateTheVolumeMeshWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "Warnings": "__________None",
+                "_name_": "Generate the Volume Mesh"
+            },
+            "TaskObject:TaskObject12": {
+                "Arguments": {
+                    "CadImportOptions": {
+                        "CreateCADAssemblies": "false",
+                        "ExtractFeatures": "true",
+                        "FeatureAngle": "40",
+                        "ImportCurvatureDataFromCAD": "true",
+                        "ImportNamedSelections": "true",
+                        "ImportPartNames": "false",
+                        "OneObjectPer": "Program-controlled",
+                        "OneZonePer": "body",
+                        "OpenAllCadInSubdirectories": "false",
+                        "SavePMDBIntermediateFile": "false",
+                        "UsePartOrBodyAsSuffix": "false"
+                    },
+                    "GeometryFileName": "C:\/airbrakes_CFD\/templates\/BOIs_WT.pmdb",
+                    "ImportedObjects": [
+                        "bois_wt-boi_airbrake_fin",
+                        "bois_wt-boi_near_wake",
+                        "bois_wt-boi_far_wake"
+                    ],
+                    "LengthUnit": "mm",
+                    "Type": "CAD"
+                },
+                "CommandName": "ImportBodyOfInfluenceGeometry",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Import Body of Influence Geometry"
+            },
+            "TaskObject:TaskObject13": {
+                "Arguments": {
+                    "AddChild": "yes",
+                    "BOICellsPerGap": "1",
+                    "BOIControlName": "boi_airbrake_fin",
+                    "BOICurvatureNormalAngle": "18",
+                    "BOIExecution": "Body Of Influence",
+                    "BOIFaceLabelList": [
+                        "bois_wt-boi_airbrake_fin"
+                    ],
+                    "BOIGrowthRate": "1.1499999999999999",
+                    "BOISize": "3.1000000000000001",
+                    "BOIZoneorLabel": "label",
+                    "CompleteFaceLabelList": [
+                        "bois_wt-boi_airbrake_fin"
+                    ]
+                },
+                "CommandName": "AddLocalSizingWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Compound Child",
+                "Warnings": "__________None",
+                "_name_": "boi_airbrake_fin"
+            },
+            "TaskObject:TaskObject14": {
+                "Arguments": {
+                    "AddChild": "yes",
+                    "BOICellsPerGap": "1",
+                    "BOIControlName": "boi_near_wake",
+                    "BOICurvatureNormalAngle": "18",
+                    "BOIExecution": "Body Of Influence",
+                    "BOIFaceLabelList": [
+                        "bois_wt-boi_near_wake"
+                    ],
+                    "BOIGrowthRate": "1.2",
+                    "BOISize": "6.2000000000000002",
+                    "BOIZoneorLabel": "label",
+                    "CompleteFaceLabelList": [
+                        "bois_wt-boi_near_wake"
+                    ],
+                    "DrawSizeControl": "true"
+                },
+                "CommandName": "AddLocalSizingWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Compound Child",
+                "Warnings": "__________None",
+                "_name_": "boi_near_wake"
+            },
+            "TaskObject:TaskObject15": {
+                "Arguments": {
+                    "AddChild": "yes",
+                    "BOICellsPerGap": "1",
+                    "BOIControlName": "boi_far_wake",
+                    "BOICurvatureNormalAngle": "18",
+                    "BOIExecution": "Body Of Influence",
+                    "BOIFaceLabelList": [
+                        "bois_wt-boi_far_wake"
+                    ],
+                    "BOIGrowthRate": "1.2",
+                    "BOISize": "12.5",
+                    "BOIZoneorLabel": "label",
+                    "CompleteFaceLabelList": [
+                        "bois_wt-boi_far_wake"
+                    ],
+                    "DrawSizeControl": "true"
+                },
+                "CommandName": "AddLocalSizingWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Compound Child",
+                "Warnings": "__________None",
+                "_name_": "boi_far_wake"
+            },
+            "TaskObject:TaskObject16": {
+                "Arguments": {
+                    "AddChild": "yes",
+                    "BOICellsPerGap": "1",
+                    "BOIControlName": "airbrakes",
+                    "BOICurvatureNormalAngle": "15",
+                    "BOIExecution": "Face Size",
+                    "BOIFaceLabelList": [
+                        "airbrakes"
+                    ],
+                    "BOIGrowthRate": "1.1499999999999999",
+                    "BOIMaxSize": "1.2",
+                    "BOIMinSize": "0.25",
+                    "BOISize": "0.55000000000000004",
+                    "BOIZoneorLabel": "label",
+                    "CompleteFaceLabelList": [
+                        "airbrakes"
+                    ],
+                    "DrawSizeControl": "true"
+                },
+                "CommandName": "AddLocalSizingWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Compound Child",
+                "_name_": "airbrakes"
+            },
+            "TaskObject:TaskObject17": {
+                "Arguments": {
+                    "AddChild": "yes",
+                    "BOICellsPerGap": "1",
+                    "BOIControlName": "fins",
+                    "BOICurvatureNormalAngle": "15",
+                    "BOIExecution": "Face Size",
+                    "BOIFaceLabelList": [
+                        "fins"
+                    ],
+                    "BOIGrowthRate": "1.1499999999999999",
+                    "BOIMaxSize": "1.5",
+                    "BOIMinSize": "0.29999999999999999",
+                    "BOISize": "0.75",
+                    "BOIZoneorLabel": "label",
+                    "CompleteFaceLabelList": [
+                        "fins"
+                    ],
+                    "DrawSizeControl": "true"
+                },
+                "CommandName": "AddLocalSizingWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Compound Child",
+                "_name_": "fins"
+            },
+            "TaskObject:TaskObject18": {
+                "Arguments": {
+                    "AddChild": "yes",
+                    "BOICellsPerGap": "1",
+                    "BOIControlName": "base",
+                    "BOICurvatureNormalAngle": "15",
+                    "BOIExecution": "Face Size",
+                    "BOIFaceLabelList": [
+                        "base"
+                    ],
+                    "BOIGrowthRate": "1.1499999999999999",
+                    "BOIMaxSize": "1.2",
+                    "BOIMinSize": "0.55000000000000004",
+                    "BOISize": "0.55000000000000004",
+                    "BOIZoneorLabel": "label",
+                    "CompleteFaceLabelList": [
+                        "base"
+                    ],
+                    "DrawSizeControl": "true"
+                },
+                "CommandName": "AddLocalSizingWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Compound Child",
+                "_name_": "base"
+            },
+            "TaskObject:TaskObject19": {
+                "Arguments": {
+                    "AddChild": "yes",
+                    "BOICellsPerGap": "1",
+                    "BOIControlName": "shroud",
+                    "BOICurvatureNormalAngle": "15",
+                    "BOIExecution": "Face Size",
+                    "BOIFaceLabelList": [
+                        "shroud"
+                    ],
+                    "BOIGrowthRate": "1.1499999999999999",
+                    "BOIMaxSize": "1.2",
+                    "BOIMinSize": "0.29999999999999999",
+                    "BOISize": "0.45000000000000001",
+                    "BOIZoneorLabel": "label",
+                    "CompleteFaceLabelList": [
+                        "shroud"
+                    ],
+                    "DrawSizeControl": "true"
+                },
+                "CommandName": "AddLocalSizingWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Compound Child",
+                "_name_": "shroud"
+            },
+            "TaskObject:TaskObject20": {
+                "Arguments": {
+                    "AddChild": "yes",
+                    "BOICellsPerGap": "1",
+                    "BOIControlName": "nosecone",
+                    "BOICurvatureNormalAngle": "15",
+                    "BOIExecution": "Curvature",
+                    "BOIFaceLabelList": [
+                        "nosecone"
+                    ],
+                    "BOIGrowthRate": "1.2",
+                    "BOIMaxSize": "2",
+                    "BOIMinSize": "0.25",
+                    "BOISize": "2",
+                    "BOIZoneorLabel": "label",
+                    "CompleteFaceLabelList": [
+                        "nosecone"
+                    ],
+                    "DrawSizeControl": "true"
+                },
+                "CommandName": "AddLocalSizingWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Compound Child",
+                "_name_": "nosecone"
+            },
+            "TaskObject:TaskObject21": {
+                "Arguments": {
+                    "AddChild": "yes",
+                    "BOICellsPerGap": "1",
+                    "BOIControlName": "bt",
+                    "BOICurvatureNormalAngle": "8",
+                    "BOIExecution": "Face Size",
+                    "BOIFaceLabelList": [
+                        "lbt",
+                        "ubt"
+                    ],
+                    "BOIGrowthRate": "1.2",
+                    "BOIMaxSize": "1",
+                    "BOIMinSize": "0.25",
+                    "BOISize": "2.2000000000000002",
+                    "BOIZoneorLabel": "label",
+                    "CompleteFaceLabelList": [
+                        "lbt",
+                        "ubt"
+                    ],
+                    "DrawSizeControl": "true"
+                },
+                "CommandName": "AddLocalSizingWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Compound Child",
+                "_name_": "bt"
+            },
+            "TaskObject:TaskObject22": {
+                "Arguments": {
+                    "BLControlName": "last-ratio_1",
+                    "BLRegionList": [
+                        "enclosure"
+                    ],
+                    "BLZoneList": [
+                        "lbt",
+                        "base",
+                        "fins",
+                        "ubt",
+                        "airbrakes",
+                        "shroud",
+                        "nosecone"
+                    ],
+                    "CompleteBLRegionList": [
+                        "enclosure"
+                    ],
+                    "CompleteRegionScope": [
+                        "enclosure"
+                    ],
+                    "FirstHeight": "0.012",
+                    "LocalPrismPreferences": {
+                        "Continuous": "Continuous",
+                        "ShowLocalPrismPreferences": "false"
+                    },
+                    "NumberOfLayers": "15",
+                    "OffsetMethodType": "last-ratio"
+                },
+                "CommandName": "AddBoundaryLayers",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Compound Child",
+                "_name_": "last-ratio_1"
+            },
+            "TaskObject:TaskObject23": {
+                "Arguments": {
+                    "AddMultipleQualityMethods": "No",
+                    "CellQualityLimit": "0.14999999999999999",
+                    "QualityMethod": "Orthogonal",
+                    "VMImprovePreferences": {
+                        "ShowVMImprovePreferences": "false",
+                        "VIQualityIterations": "5",
+                        "VIQualityMinAngle": "0",
+                        "VIgnoreFeature": "yes"
+                    }
+                },
+                "CheckPoint": "default-on",
+                "CommandName": "ImproveVolumeMesh",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Improve Volume Mesh"
+            },
+            "TaskObject:TaskObject24": {
+                "Arguments": {
+                    "FaceQualityLimit": "0.55000000000000004",
+                    "MeshObject": "",
+                    "SMImprovePreferences": {
+                        "AdvancedImprove": "no",
+                        "AllowDefeaturing": "no",
+                        "SIDihedralAngle": "15",
+                        "SIImproveDihedralAngle": "no",
+                        "SIQualityCollapseLimit": "0.84999999999999998",
+                        "SIQualityIterations": "5",
+                        "SIQualityMaxAngle": "80",
+                        "SIRemoveStep": "no",
+                        "SIStepQualityLimit": "0",
+                        "SIStepWidth": "0",
+                        "ShowSMImprovePreferences": "false"
+                    },
+                    "SQMinSize": "0.25",
+                    "ScopeImproveTo": "wall-zones"
+                },
+                "CheckPoint": "default-on",
+                "CommandName": "ImproveSurfaceMesh",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Improve Surface Mesh"
+            },
+            "Workflow": {
+                "CurrentTask": "TaskObject23",
+                "TaskList": [
+                    "TaskObject1",
+                    "TaskObject12",
+                    "TaskObject2",
+                    "TaskObject3",
+                    "TaskObject24",
+                    "TaskObject4",
+                    "TaskObject9",
+                    "TaskObject10",
+                    "TaskObject11",
+                    "TaskObject23"
+                ],
+                "WorkflowType": "rocket_wt"
+            }
+        }
+    },
+    "meshing": {
+        "version": "26.1",
+        "ROOT": {
+            "GlobalSettings": {
+                "AreaUnit": "mm^2",
+                "CurrentTask": "TaskObject3",
+                "EnableCleanCAD": "true",
+                "EnableComplexMeshing": "false",
+                "InitialVersion": "26.1",
+                "LengthUnit": "mm",
+                "NormalMode": "false",
+                "VolumeUnit": "mm^3"
+            },
+            "Graphics": {
+                "Bounds": {
+                    "BoundX": "false",
+                    "BoundY": "false",
+                    "BoundZ": "false",
+                    "DeltaValue": "0",
+                    "Selection": ""
+                }
+            }
+        }
+    },
+    "PartManagement": {
+        "version": "26.1",
+        "ROOT": {
+            "GlobalSettings": {
+                "LengthUnit": "mm"
+            },
+            "Node:Node1": {
+                "Name": "Meshing Model",
+                "_name_": "Meshing Model"
+            },
+            "ObjectSettingOperations": {
+                "Children": ""
+            },
+            "RefacetingOperations": {
+                "Children": ""
+            },
+            "TransformOperations": {
+                "Children": ""
+            }
+        }
+    }
+}

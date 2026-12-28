@@ -1,0 +1,13 @@
+# python virtual env
+venv
+
+# artifacts from runs
+CAD_exports
+PMDB_exports*
+results
+
+# gvim slop
+*.swp
+!01_cad_export/export_all_configs.swp
+*~
+
